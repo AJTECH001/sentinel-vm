@@ -1,0 +1,9 @@
+#cloud-config
+# TODO: review before use
+package_update: true
+package_upgrade: true
+packages: [python3-venv, git, ufw, fail2ban, unattended-upgrades]
+runcmd:
+  - ufw default deny incoming
+  - ufw allow OpenSSH        # remove once Tailscale works
+  - ufw --force enable

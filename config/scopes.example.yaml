@@ -1,0 +1,12 @@
+# Copy to scopes.yaml. ONLY assets we own or that a bug bounty program explicitly
+# lists as in scope. Every entry needs a source proving authorisation.
+owned:
+  - domain: example.com
+    proof: "we own it"
+bug_bounty:
+  - program: example-program
+    platform: hackerone
+    scope_url: https://hackerone.com/example-program
+    in_scope: ["*.example.org"]
+    out_of_scope: ["admin.example.org"]
+    last_checked: 2026-12-19

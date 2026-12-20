@@ -1,0 +1,17 @@
+# Copy to settings.yaml
+alerts:
+  min_severity: medium        # low | medium | high | critical
+  rate_limit_per_hour: 20
+
+watchers:
+  mcp_watcher:
+    enabled: true
+    interval_minutes: 60
+    sources: [npm, pypi, mcp_registry]
+  recon_diff:
+    enabled: false
+    interval_minutes: 360
+
+triage:
+  enabled: false
+  max_alerts_per_batch: 50

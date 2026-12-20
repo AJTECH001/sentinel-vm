@@ -1,0 +1,16 @@
+.env
+config/settings.yaml
+config/scopes.yaml
+data/*
+logs/*
+!data/.gitkeep
+!logs/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+*.pem
+*.key
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
