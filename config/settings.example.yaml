@@ -6,8 +6,11 @@ alerts:
 watchers:
   mcp_watcher:
     enabled: true
-    interval_minutes: 60
-    sources: [npm, pypi, mcp_registry]
+    # High-risk categories to screen in the public MCP registry each run.
+    queries: [filesystem, github, aws, shell, email, browser, database, crypto, wallet]
+    limit_per_query: 50
+    # Rules needing a full tools/list (shadowing) or below the bar are off in metadata mode.
+    ignore_rules: [MDL005, MDL010]
   recon_diff:
     enabled: false
     interval_minutes: 360

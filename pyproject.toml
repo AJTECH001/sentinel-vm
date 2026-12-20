@@ -8,11 +8,10 @@ version = "0.1.0"
 description = "Always-on security sensor: watchers -> LLM triage -> Telegram alerts."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["pyyaml>=6.0"]
+dependencies = ["pyyaml>=6.0", "mcp-desc-lint>=0.2.0"]
 
 [project.optional-dependencies]
 triage = ["anthropic>=0.40"]
-lint = ["mcp-desc-lint>=0.2.0"]
 
 [project.scripts]
 sentinel = "sentinel.cli:main"

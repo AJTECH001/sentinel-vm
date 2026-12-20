@@ -7,5 +7,5 @@ TODO:
 """
 
 
-def run() -> list:
+def run(settings) -> list:
     raise NotImplementedError
