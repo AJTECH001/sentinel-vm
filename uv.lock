@@ -561,13 +561,11 @@ name = "sentinel-vm"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "mcp-desc-lint" },
     { name = "pyyaml" },
 ]
 
 [package.optional-dependencies]
-lint = [
-    { name = "mcp-desc-lint" },
-]
 triage = [
     { name = "anthropic" },
 ]
@@ -581,7 +579,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "anthropic", marker = "extra == 'triage'", specifier = ">=0.40" },
-    { name = "mcp-desc-lint", marker = "extra == 'lint'", specifier = ">=0.2.0" },
+    { name = "mcp-desc-lint", specifier = ">=0.2.0" },
     { name = "pyyaml", specifier = ">=6.0" },
 ]
 

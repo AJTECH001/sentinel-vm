@@ -1,0 +1,36 @@
+name: Sensor scan
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # hourly at :17 past (top-of-hour is congested on Actions)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sensor-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked --no-dev
+
+      # Carry the 'already alerted' set between runs. Losing it only risks a
+      # repeat alert, never a missed one, so a best-effort cache is enough.
+      - name: Restore alert state
+        uses: actions/cache@v4
+        with:
+          path: data/seen.txt
+          key: sentinel-seen-${{ github.run_id }}
+          restore-keys: |
+            sentinel-seen-
+
+      - run: uv run sentinel scan
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
