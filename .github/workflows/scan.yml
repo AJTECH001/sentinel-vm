@@ -23,7 +23,7 @@ jobs:
       # Carry the 'already alerted' set between runs. Losing it only risks a
       # repeat alert, never a missed one, so a best-effort cache is enough.
       - name: Restore alert state
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: data/seen.txt
           key: sentinel-seen-${{ github.run_id }}
